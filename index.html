@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Materiais Gratuitos - Estruturas de Anúncios</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+    <style>
+        /* Variáveis de Cores */
+        :root {
+            --bg-main: #07111F;
+            --bg-grad-1: #0E2245;
+            --bg-grad-2: #000000;
+            --blue-sec: #10315F;
+            --text-main: #FFFFFF;
+            --text-sec: #C5D1E3;
+            --btn-orange: #FF8C1A;
+            --btn-hover: #FF6F00;
+        }
+
+        /* Reset Básico */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: radial-gradient(circle at 100% 50%, var(--bg-grad-1) 0%, var(--bg-main) 50%, var(--bg-grad-2) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 40px 5%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            gap: 40px;
+            z-index: 2;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 span {
+            color: var(--text-sec);
+        }
+
+        .hero p.subheadline {
+            font-size: 1.1rem;
+            color: var(--text-sec);
+            margin-bottom: 20px;
+        }
+
+        .benefits {
+            list-style: none;
+            margin-bottom: 30px;
+        }
+
+        .benefits li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            font-size: 1rem;
+            color: var(--text-sec);
+        }
+
+        .benefits li svg {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            fill: #2ECC71;
+            flex-shrink: 0;
+        }
+
+        /* Formulário */
+        .form-box {
+            background-color: rgba(16, 49, 95, 0.3);
+            border: 1px solid var(--blue-sec);
+            padding: 30px;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            background-color: #030811;
+            border: 1px solid var(--blue-sec);
+            border-radius: 4px;
+            color: var(--text-main);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input:focus {
+            border-color: var(--btn-orange);
+        }
+
+        .btn {
+            width: 100%;
+            background-color: var(--btn-orange);
+            color: var(--bg-main);
+            padding: 18px;
+            border: none;
+            border-radius: 4px;
+            font-size: 1.1rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+            text-transform: uppercase;
+        }
+
+        .btn:hover {
+            background-color: var(--btn-hover);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Imagem Hero Premium */
+        .hero-image {
+            flex: 1;
+            position: relative;
+            display: flex;
+            justify-content: flex-end;
+            min-height: 500px;
+        }
+
+        .image-glow {
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background: var(--blue-sec);
+            filter: blur(100px);
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+        }
+
+        .image-wrapper {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 500px;
+        }
+
+        /* Efeito de degradê sobre a imagem para mesclar com o fundo */
+        .image-wrapper::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; bottom: 0;
+            width: 30%;
+            background: linear-gradient(to right, var(--bg-main) 0%, transparent 100%);
+            z-index: 2;
+        }
+        
+        .image-wrapper::after {
+            content: '';
+            position: absolute;
+            top: 0; right: 0; bottom: 0;
+            width: 30%;
+            background: linear-gradient(to left, var(--bg-grad-2) 0%, transparent 100%);
+            z-index: 2;
+        }
+
+        .image-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        /* Seção 2 - Entregáveis */
+        .features {
+            padding: 80px 5%;
+            background-color: var(--bg-grad-2);
+            text-align: center;
+        }
+
+        .features h2 {
+            font-size: 2rem;
+            margin-bottom: 50px;
+            font-weight: 800;
+        }
+
+        .grid-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background-color: var(--bg-main);
+            border: 1px solid var(--blue-sec);
+            padding: 40px 20px;
+            border-radius: 8px;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: var(--text-sec);
+        }
+
+        .card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--text-main);
+        }
+
+        .card p {
+            color: var(--text-sec);
+            font-size: 0.95rem;
+        }
+
+        /* Faixa Azul Final */
+        .cta-band {
+            background-color: var(--blue-sec);
+            padding: 60px 5%;
+            text-align: center;
+        }
+
+        .cta-band h2 {
+            font-size: 1.8rem;
+            margin-bottom: 10px;
+        }
+
+        .cta-band p {
+            color: var(--text-sec);
+            margin-bottom: 30px;
+        }
+
+        .cta-band .btn {
+            max-width: 400px;
+            margin: 0 auto;
+        }
+
+        /* Feedback do Formulário */
+        #form-feedback {
+            display: none;
+            margin-top: 15px;
+            padding: 15px;
+            border-radius: 4px;
+            text-align: center;
+            font-weight: 600;
+        }
+        .success-msg { background-color: rgba(46, 204, 113, 0.2); color: #2ECC71; border: 1px solid #2ECC71; }
+        .error-msg { background-color: rgba(231, 76, 60, 0.2); color: #E74C3C; border: 1px solid #E74C3C; }
+
+        /* Responsividade */
+        @media (max-width: 992px) {
+            .hero-container {
+                flex-direction: column;
+            }
+            .hero-image {
+                width: 100%;
+                justify-content: center;
+                margin-top: 40px;
+            }
+            .image-wrapper::before, .image-wrapper::after {
+                display: none; /* Remove o fade lateral no mobile para exibir a foto completa */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SEÇÃO 1: HERO -->
+    <section class="hero">
+        <div class="hero-container">
+            
+            <div class="hero-content">
+                <h1>Pare de criar anúncios do zero.<br> <span>Copie estruturas que já chamam atenção</span> e economize horas criando campanhas.</h1>
+                
+                <p class="subheadline">Receba gratuitamente um pacote de materiais prontos contendo:</p>
+                
+                <ul class="benefits">
+                    <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg> Mais de 300 Headlines de alta conversão</li>
+                    <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg> Estruturas de anúncios que você pode adaptar em minutos</li>
+                    <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg> Modelos de copy utilizados em campanhas de vendas</li>
+                    <li><svg viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg> Frameworks para criar criativos que prendem atenção</li>
+                </ul>
+                <p class="subheadline" style="margin-top: -10px; margin-bottom: 25px;"><strong>Tudo isso gratuitamente no seu e-mail.</strong></p>
+
+                <div class="form-box" id="form-ancora">
+                    <form id="lead-form">
+                        <div class="input-group">
+                            <input type="text" id="nome" placeholder="Nome e Sobrenome" required>
+                        </div>
+                        <div class="input-group">
+                            <input type="email" id="email" placeholder="Seu melhor e-mail" required>
+                        </div>
+                        <div class="input-group">
+                            <input type="tel" id="whatsapp" placeholder="WhatsApp (com DDD)" required>
+                        </div>
+                        <button type="submit" id="submit-btn" class="btn">QUERO RECEBER OS MATERIAIS GRATUITOS</button>
+                    </form>
+                    <div id="form-feedback"></div>
+                </div>
+            </div>
+
+            <div class="hero-image">
+                <div class="image-glow"></div>
+                <div class="image-wrapper">
+                    <!-- SUA FOTO ADICIONADA AQUI -->
+                    <img src="https://halissousa.github.io/captura/eu.png" alt="Especialista em Anúncios">
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- SEÇÃO 2: ENTREGÁVEIS -->
+    <section class="features">
+        <h2>O que você vai receber imediatamente</h2>
+        
+        <div class="grid-cards">
+            <div class="card">
+                <h3>300 Headlines</h3>
+                <p>Nunca mais fique olhando uma tela em branco tentando pensar em uma chamada forte.</p>
+            </div>
+            <div class="card">
+                <h3>Estruturas de Anúncios</h3>
+                <p>Modelos prontos e validados para suas campanhas de Meta Ads escalarem mais rápido.</p>
+            </div>
+            <div class="card">
+                <h3>Modelos de Copy</h3>
+                <p>Copie, adapte para o seu nicho e publique suas campanhas muito mais rápido.</p>
+            </div>
+            <div class="card">
+                <h3>Frameworks de Criativos</h3>
+                <p>Aprenda a estruturar anúncios visuais e em vídeo que prendem a atenção nos primeiros segundos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SEÇÃO 3: FAIXA CTA -->
+    <section class="cta-band">
+        <h2>Você leva tudo isso gratuitamente.</h2>
+        <p>Preencha seus dados acima e receba o material em poucos minutos.</p>
+        <button onclick="document.getElementById('form-ancora').scrollIntoView({behavior: 'smooth'})" class="btn">QUERO RECEBER AGORA</button>
+    </section>
+
+    <!-- SCRIPT DE INTEGRAÇÃO COM GOOGLE SHEETS -->
+    <script>
+        const form = document.getElementById('lead-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const feedback = document.getElementById('form-feedback');
+        
+        // URL gerada no seu Apps Script
+        const scriptURL = 'https://script.google.com/macros/s/AKfycbzSxjCbCRi5Ksl0i5oJK15zX0yuTTo9uaQT53Ofkb8gs23loYZtiAMIu-ZwYri7arBjJg/exec';
+
+        form.addEventListener('submit', e => {
+            e.preventDefault();
+            
+            // Estado de carregamento
+            submitBtn.textContent = 'Enviando...';
+            submitBtn.disabled = true;
+            feedback.style.display = 'none';
+
+            // Coleta os dados
+            const data = {
+                nome: document.getElementById('nome').value,
+                email: document.getElementById('email').value,
+                whatsapp: document.getElementById('whatsapp').value
+            };
+
+            // Envia para o Webhook
+            fetch(scriptURL, {
+                method: 'POST',
+                body: JSON.stringify(data)
+            })
+            .then(response => {
+                feedback.textContent = 'Sucesso! Verifique seu e-mail em instantes.';
+                feedback.className = 'success-msg';
+                feedback.style.display = 'block';
+                form.reset();
+                submitBtn.textContent = 'QUERO RECEBER OS MATERIAIS GRATUITOS';
+                submitBtn.disabled = false;
+            })
+            .catch(error => {
+                feedback.textContent = 'Ocorreu um erro. Tente novamente.';
+                feedback.className = 'error-msg';
+                feedback.style.display = 'block';
+                submitBtn.textContent = 'QUERO RECEBER OS MATERIAIS GRATUITOS';
+                submitBtn.disabled = false;
+                console.error('Error!', error.message);
+            });
+        });
+    </script>
+</body>
+</html>
